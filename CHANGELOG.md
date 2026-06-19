@@ -3,6 +3,17 @@
 All notable changes to this package are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.1.0]
+
+### Added
+- **Fog toggle** — new `Enable Fog` option (shader property `_FogEnabled`, plus
+  `WaterSurfaceManager.SetFogEnabled(bool)` and a right-click **Toggle Fog** menu).
+  Available on all three shaders.
+
+### Changed
+- Fog is now **off by default** for a cleaner "normal" water look; enable it for
+  murky/underwater scenes.
+
 ## [1.0.0]
 
 ### Added

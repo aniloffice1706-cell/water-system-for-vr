@@ -43,6 +43,8 @@ namespace Water
         [SerializeField] private float reflectionIntensity = 0.3f;
         
         [Header("Fog & Depth")]
+        [Tooltip("Turn the underwater fog tint on or off. Off by default for clean 'normal' water.")]
+        [SerializeField] private bool enableFog = false;
         [SerializeField] private float depthDistance = 5f;
         [SerializeField] private float fogDensity = 0.15f;
         [SerializeField] private float fogFalloff = 1f;
@@ -120,6 +122,7 @@ namespace Water
             waterMaterial.SetFloat("_ReflectionIntensity", reflectionIntensity);
             
             // Fog & Depth
+            waterMaterial.SetFloat("_FogEnabled", enableFog ? 1f : 0f);
             waterMaterial.SetFloat("_DepthDistance", depthDistance);
             waterMaterial.SetFloat("_FogDensity", fogDensity);
             waterMaterial.SetFloat("_FogFalloff", fogFalloff);
@@ -155,6 +158,18 @@ namespace Water
             fogDensity = density;
             fogFalloff = falloff;
             underWaterFogDensity = underwaterDensity;
+        }
+
+        // Toggle the underwater fog tint on or off at runtime.
+        public void SetFogEnabled(bool enabled)
+        {
+            enableFog = enabled;
+        }
+
+        [ContextMenu("Toggle Fog")]
+        private void ToggleFog()
+        {
+            enableFog = !enableFog;
         }
         
         public void SetWavelengthProperties(float wavelengthValue, float variation)
@@ -207,6 +222,7 @@ namespace Water
             fresnelStrength = 0.5f;
             reflectionIntensity = 0.3f;
 
+            enableFog = false;
             depthDistance = 5f;
             fogDensity = 0.15f;
             fogFalloff = 1f;

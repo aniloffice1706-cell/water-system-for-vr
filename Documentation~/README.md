@@ -48,6 +48,7 @@ This is a professional-grade, reusable water shader system for Unity that create
 - **Reflection Intensity**: How much reflection/specular light to show
 
 ### Fog & Depth
+- **Enable Fog**: Master toggle for the underwater fog tint. Off by default for clean "normal" water — turn it on for murky/underwater looks. (Shader property `_FogEnabled`; also `WaterSurfaceManager.SetFogEnabled(bool)` and the component's right-click **Toggle Fog**.)
 - **Depth Distance**: Controls how depth color blending occurs (3-10 recommended)
 - **Fog Density**: Overall fog thickness underwater (0.2-0.5 recommended)
 - **Fog Falloff**: How fog transitions based on depth

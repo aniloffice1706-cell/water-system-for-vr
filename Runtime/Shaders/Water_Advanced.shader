@@ -36,6 +36,7 @@ Shader "Custom/Water/Realistic Water Advanced"
         _ReflectionIntensity("Reflection Intensity", Range(0.0, 1.0)) = 0.3
         
         [Header(Fog and Depth)]
+        [ToggleUI] _FogEnabled("Enable Fog", Float) = 0.0
         _DepthDistance("Depth Fade Distance", Float) = 5.0
         _FogDensity("Fog Density", Float) = 0.3
         _FogFalloff("Fog Falloff", Float) = 1.0
@@ -113,6 +114,7 @@ Shader "Custom/Water/Realistic Water Advanced"
                 half _FresnelPower;
                 half _FresnelStrength;
                 half _ReflectionIntensity;
+                half _FogEnabled;
                 half _DepthDistance;
                 half _FogDensity;
                 half _FogFalloff;
@@ -296,7 +298,8 @@ Shader "Custom/Water/Realistic Water Advanced"
                 
                 // Fog effect
                 half fogAmount = saturate(depthFade * _UnderWaterFogDensity);
-                finalColor.rgb = lerp(_FogColor.rgb, finalColor.rgb, fogAmount);
+                half3 foggedColor = lerp(_FogColor.rgb, finalColor.rgb, fogAmount);
+                finalColor.rgb = lerp(finalColor.rgb, foggedColor, _FogEnabled);
                 
                 // Alpha with fresnel
                 finalColor.a = saturate(waterColor.a + fresnel * 0.3);

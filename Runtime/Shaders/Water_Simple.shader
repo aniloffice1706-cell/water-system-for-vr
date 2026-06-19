@@ -17,6 +17,7 @@ Shader "Custom/Water/Simple Water"
         _Wavelength2("Secondary Wavelength", Float) = 1.0
 
         [Header(Fog)]
+        [ToggleUI] _FogEnabled("Enable Fog", Float) = 0.0
         _FogDensity("Fog Density", Float) = 0.3
         _UnderWaterFogDensity("Underwater Fog Density", Float) = 0.5
     }
@@ -56,6 +57,7 @@ Shader "Custom/Water/Simple Water"
                 float _Wavelength;
                 float _WavelengthVariation;
                 float _Wavelength2;
+                float _FogEnabled;
                 float _FogDensity;
                 float _UnderWaterFogDensity;
             CBUFFER_END
@@ -120,7 +122,9 @@ Shader "Custom/Water/Simple Water"
                 // Combine
                 float4 finalColor = waterColor;
                 finalColor.rgb += specular * 0.5;
-                finalColor.rgb = lerp(_FogColor, finalColor.rgb, depthFade * _UnderWaterFogDensity);
+                // Fog effect (optional — controlled by _FogEnabled toggle)
+                float3 foggedColor = lerp(_FogColor.rgb, finalColor.rgb, saturate(depthFade * _UnderWaterFogDensity));
+                finalColor.rgb = lerp(finalColor.rgb, foggedColor, _FogEnabled);
                 finalColor.a = waterColor.a + fresnel * 0.3;
                 
                 return finalColor;
