@@ -3,6 +3,18 @@
 All notable changes to this package are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.2.0]
+
+### Added
+- **Specular highlight toggle** — new `Enable Specular Highlight` option that removes the
+  bright "white circle" sun glint (shader property `_SpecularEnabled`, plus
+  `WaterSurfaceManager.SetSpecularEnabled(bool)` and a right-click **Toggle Specular Highlight**
+  menu). Available on all three shaders.
+
+### Changed
+- The specular highlight is now **off by default** for a clean, flat water look; enable it
+  for a glossy sun glint.
+
 ## [1.1.0]
 
 ### Added

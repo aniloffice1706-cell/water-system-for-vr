@@ -23,13 +23,13 @@ https://github.com/aniloffice1706-cell/water-system-for-vr.git
 To pin a version, append a tag:
 
 ```
-https://github.com/aniloffice1706-cell/water-system-for-vr.git#1.1.0
+https://github.com/aniloffice1706-cell/water-system-for-vr.git#1.2.0
 ```
 
 Or add it directly to `Packages/manifest.json`:
 
 ```json
-"com.aniloffice1706.water-system-vr": "https://github.com/aniloffice1706-cell/water-system-for-vr.git#1.1.0"
+"com.aniloffice1706.water-system-vr": "https://github.com/aniloffice1706-cell/water-system-for-vr.git#1.2.0"
 ```
 
 ## Quick start

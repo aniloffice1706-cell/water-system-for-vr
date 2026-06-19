@@ -48,6 +48,7 @@ Shader "Custom/Water/Realistic Water Advanced"
         _FoamTiling("Foam Tiling", Float) = 2.0
         
         [Header(Specular)]
+        [ToggleUI] _SpecularEnabled("Enable Specular Highlight", Float) = 0.0
         _SpecularColor("Specular Color", Color) = (1.0, 1.0, 1.0, 1.0)
         _SpecularIntensity("Specular Intensity", Float) = 1.0
         _SpecularRange("Specular Range", Float) = 32.0
@@ -124,6 +125,7 @@ Shader "Custom/Water/Realistic Water Advanced"
                 half _FoamTiling;
                 half _SpecularIntensity;
                 half _SpecularRange;
+                half _SpecularEnabled;
                 half _CausticIntensity;
                 half _CausticScale;
                 half _CausticSpeed;
@@ -283,7 +285,8 @@ Shader "Custom/Water/Realistic Water Advanced"
                 // Specular
                 half3 halfDir = normalize(lightDir + viewDir);
                 half specDot = saturate(dot(normalWS, halfDir));
-                half specular = pow(specDot, _SpecularRange) * _SpecularIntensity;
+                // Specular highlight (the bright "white circle") — optional, off by default
+                half specular = pow(specDot, _SpecularRange) * _SpecularIntensity * _SpecularEnabled;
                 
                 // Surface reflection
                 half3 reflection = reflect(-viewDir, normalWS);

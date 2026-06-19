@@ -60,6 +60,7 @@ This is a professional-grade, reusable water shader system for Unity that create
 - **Foam Tiling**: How many times foam pattern repeats (1-4 recommended)
 
 ### Specular
+- **Enable Specular Highlight**: Master toggle for the bright specular reflection (the "white circle" where the light hits the water). Off by default for a flat, clean look — turn it on for a glossy sun glint. (Shader property `_SpecularEnabled`; also `WaterSurfaceManager.SetSpecularEnabled(bool)` and the component's right-click **Toggle Specular Highlight**.)
 - **Specular Color**: Color of light reflections (typically white)
 - **Specular Intensity**: Brightness of specular highlights
 - **Specular Range**: Sharpness of specular highlights (16-64 recommended)

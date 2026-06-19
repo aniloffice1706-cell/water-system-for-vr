@@ -16,6 +16,9 @@ Shader "Custom/Water/Simple Water"
         _WavelengthVariation("Wavelength Variation", Float) = 0.5
         _Wavelength2("Secondary Wavelength", Float) = 1.0
 
+        [Header(Specular)]
+        [ToggleUI] _SpecularEnabled("Enable Specular Highlight", Float) = 0.0
+
         [Header(Fog)]
         [ToggleUI] _FogEnabled("Enable Fog", Float) = 0.0
         _FogDensity("Fog Density", Float) = 0.3
@@ -57,6 +60,7 @@ Shader "Custom/Water/Simple Water"
                 float _Wavelength;
                 float _WavelengthVariation;
                 float _Wavelength2;
+                float _SpecularEnabled;
                 float _FogEnabled;
                 float _FogDensity;
                 float _UnderWaterFogDensity;
@@ -121,7 +125,8 @@ Shader "Custom/Water/Simple Water"
                 
                 // Combine
                 float4 finalColor = waterColor;
-                finalColor.rgb += specular * 0.5;
+                // Specular highlight (the bright "white circle") — optional, off by default
+                finalColor.rgb += specular * 0.5 * _SpecularEnabled;
                 // Fog effect (optional — controlled by _FogEnabled toggle)
                 float3 foggedColor = lerp(_FogColor.rgb, finalColor.rgb, saturate(depthFade * _UnderWaterFogDensity));
                 finalColor.rgb = lerp(finalColor.rgb, foggedColor, _FogEnabled);

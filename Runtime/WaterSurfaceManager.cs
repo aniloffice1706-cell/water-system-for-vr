@@ -56,6 +56,8 @@ namespace Water
         [SerializeField] private float foamTiling = 2f;
         
         [Header("Specular")]
+        [Tooltip("Turn the bright specular highlight (the 'white circle') on or off. Off by default.")]
+        [SerializeField] private bool enableSpecular = false;
         [SerializeField] private Color specularColor = Color.white;
         [SerializeField] private float specularIntensity = 1f;
         [SerializeField] private float specularRange = 32f;
@@ -134,6 +136,7 @@ namespace Water
             waterMaterial.SetFloat("_FoamTiling", foamTiling);
             
             // Specular
+            waterMaterial.SetFloat("_SpecularEnabled", enableSpecular ? 1f : 0f);
             waterMaterial.SetFloat("_SpecularIntensity", specularIntensity);
             waterMaterial.SetFloat("_SpecularRange", specularRange);
         }
@@ -170,6 +173,18 @@ namespace Water
         private void ToggleFog()
         {
             enableFog = !enableFog;
+        }
+
+        // Toggle the specular highlight (the bright "white circle") on or off at runtime.
+        public void SetSpecularEnabled(bool enabled)
+        {
+            enableSpecular = enabled;
+        }
+
+        [ContextMenu("Toggle Specular Highlight")]
+        private void ToggleSpecular()
+        {
+            enableSpecular = !enableSpecular;
         }
         
         public void SetWavelengthProperties(float wavelengthValue, float variation)
@@ -232,6 +247,7 @@ namespace Water
             foamDistance = 0.5f;
             foamTiling = 2f;
 
+            enableSpecular = false;
             specularColor = Color.white;
             specularIntensity = 1f;
             specularRange = 32f;
