@@ -1,0 +1,14 @@
+# Unity / build artifacts that should never be committed to a package repo
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+*.csproj
+*.sln
+*.user
+.vs/
+.idea/
+.DS_Store

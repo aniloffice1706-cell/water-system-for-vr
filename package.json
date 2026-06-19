@@ -1,0 +1,21 @@
+{
+  "name": "com.aniloffice1706.water-system-vr",
+  "version": "1.0.0",
+  "displayName": "Water System for VR",
+  "description": "Self-contained, VR-friendly stylized water for Unity URP. Gerstner-wave shaders driven by a real wavelength attribute, procedural normal/foam textures (no asset dependencies), runtime tweaking via WaterSurfaceManager, and ready-made presets. Defaults to calm 'normal' indoor/apartment water.",
+  "unity": "2021.3",
+  "keywords": [
+    "water",
+    "vr",
+    "urp",
+    "shader",
+    "gerstner",
+    "ocean"
+  ],
+  "author": {
+    "name": "aniloffice1706"
+  },
+  "documentationUrl": "https://github.com/aniloffice1706-cell/water-system-for-vr",
+  "licensesUrl": "https://github.com/aniloffice1706-cell/water-system-for-vr/blob/main/LICENSE.md",
+  "samples": []
+}
